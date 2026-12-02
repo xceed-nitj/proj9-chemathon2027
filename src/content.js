@@ -22,15 +22,17 @@ export const pulse = {
   tileColors: 'periodic', // 'periodic' (element category colours) or 'accent'
 };
 
+// `sym` / `cat` give each link the element badge shown in the mobile menu
+// (same badges as the section headings).
 export const nav = [
-  { label: 'About', href: '#about' },
-  { label: 'Problems', href: '#problems' },
-  { label: 'Prizes', href: '#prizes' },
-  { label: 'Dates', href: '#dates' },
-  { label: 'Fees', href: '#fees' },
-  { label: 'Committee', href: '#committee' },
-  { label: 'Contact', href: '#contact' },
-  { label: 'Location', href: '/location' },
+  { label: 'About', href: '#about', sym: 'Ab', cat: 'n' },
+  { label: 'Problems', href: '#problems', sym: 'Ps', cat: 't' },
+  { label: 'Prizes', href: '#prizes', sym: 'Pz', cat: 'h' },
+  { label: 'Dates', href: '#dates', sym: 'Dt', cat: 'g' },
+  { label: 'Fees', href: '#fees', sym: 'Rg', cat: 'a' },
+  { label: 'Committee', href: '#committee', sym: 'Oc', cat: 'l' },
+  { label: 'Contact', href: '#contact', sym: 'Ct', cat: 'p' },
+  { label: 'Location', href: '/location', sym: 'Lc', cat: 'a' },
 ];
 
 export const organizers = {
