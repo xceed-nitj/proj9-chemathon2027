@@ -17,7 +17,12 @@ export function parseDay(value) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
   if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  if (Number.isNaN(d.getTime())) return null;
+  // AMS stores a picked day as a timestamp (UTC midnight, or IST midnight =
+  // 18:30 UTC the day before). Round to the nearest UTC day so the calendar
+  // day is the same for every visitor, whatever their time zone.
+  const r = new Date(d.getTime() + 12 * 60 * 60 * 1000);
+  return new Date(r.getUTCFullYear(), r.getUTCMonth(), r.getUTCDate());
 }
 
 const sameDay = (a, b) => a.getTime() === b.getTime();
@@ -69,11 +74,16 @@ export function resolveDates(staticDates, amsItems) {
     const hit = ams.find((d) => !claimed.has(d) && s.match?.test(d.label));
     if (hit) {
       claimed.add(hit);
-      // An admin entry has one date; keep the static span (e.g. a 3-day finale)
-      // when the admin panel does not give an end date.
-      const span = end - start;
-      const hitEnd = hit.end > hit.start ? hit.end : new Date(hit.start.getTime() + Math.round(span / DAY) * DAY);
-      byKey[s.key] = { ...s, start: hit.start, end: hitEnd, was: hit.was, amsLabel: hit.label, fromAms: true };
+      // An admin entry has one date, shown as that single day. A key with
+      // `endsOnAdminDate` (the Grand Finale) takes the admin date as its last
+      // day and keeps its length from content.js: 20 Feb → 18 – 20 Feb.
+      let hitStart = hit.start;
+      let hitEnd = hit.end;
+      if (s.endsOnAdminDate && !(hit.end > hit.start)) {
+        hitStart = new Date(hit.start.getTime() - Math.round((end - start) / DAY) * DAY);
+        hitEnd = hit.start;
+      }
+      byKey[s.key] = { ...s, start: hitStart, end: hitEnd, was: hit.was, amsLabel: hit.label, fromAms: true };
     } else {
       byKey[s.key] = { ...s, start, end, was: null, fromAms: false };
     }
@@ -84,7 +94,7 @@ export function resolveDates(staticDates, amsItems) {
   const list = ams.length
     ? [...ams].sort((a, b) => a.order - b.order || a.start - b.start).map((d) => {
         const key = Object.keys(byKey).find((k) => byKey[k].amsLabel === d.label);
-        return { ...d, key, end: key ? byKey[key].end : d.end };
+        return key ? { ...d, key, start: byKey[key].start, end: byKey[key].end } : d;
       })
     : staticDates.map((s) => ({ ...byKey[s.key], key: s.key }));
 

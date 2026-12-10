@@ -68,6 +68,7 @@ shows the new date with the old one struck through). Titles like these match:
 | `announce` | Announcement of Grand Finale teams |
 | `finale` | Grand Finale & winner announcement |
 
-An admin event date has a single day; ranged entries (screening, Grand Finale)
-keep the length they have in `content.js`. When the admin panel has any event
+An admin event date is a single day and is shown as that day. The Grand Finale
+is the exception: its admin date is taken as the last day (winner announcement)
+and the site shows the three days ending on it, e.g. 20 Feb → 18 – 20 Feb. When the admin panel has any event
 dates, the Important dates section lists the admin entries in admin order.

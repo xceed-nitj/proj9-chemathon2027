@@ -183,23 +183,24 @@ export const guidelines = [
 // date here (see src/api/eventDates.js). `start` / `end` are YYYY-MM-DD.
 // `matchOrder`: lower is matched first, so the more specific patterns win.
 export const dates = [
-  { key: 'ideaOpen', start: '2026-10-10', label: 'Problem statements & idea submission open',
+  { key: 'ideaOpen', start: '2026-12-10', label: 'Launch of Problem Statement and Idea Submission',
     match: /(launch|open|start)|problem statement/i, matchOrder: 6 },
-  { key: 'ideaClose', start: '2026-12-25', label: 'Idea submission deadline',
+  { key: 'ideaClose', start: '2026-12-31', label: 'Closing of Idea Submission',
     match: /(idea|submission).*(deadline|clos|last|end)|(deadline|clos|last date).*(idea|submission)/i, matchOrder: 1 },
-  { key: 'screening', start: '2027-01-05', end: '2027-01-10', label: 'Screening of ideas',
+  { key: 'screening', start: '2027-01-10', label: 'Screening of Ideas',
     match: /screening/i, matchOrder: 2 },
-  { key: 'prelim', start: '2027-01-15', label: 'Preliminary result publication',
+  { key: 'prelim', start: '2027-01-10', label: 'Prelim Result Publication',
     match: /prelim/i, matchOrder: 3 },
-  // The deck says "16th - 20th Jan 2026"; 2027 assumed (typo). Confirm with organisers.
-  { key: 'comms', start: '2027-01-16', end: '2027-01-20', label: 'Communication with finalist teams',
+  { key: 'comms', start: '2027-01-15', label: 'Communication of Result with Finalist Teams',
     match: /communicat/i, matchOrder: 4 },
-  { key: 'registration', start: '2027-01-22', end: '2027-01-25', label: 'Grand Finale team registration',
+  { key: 'registration', start: '2027-01-20', label: 'Registration of Grand Finale Teams',
     match: /registration/i, matchOrder: 5 },
-  { key: 'announce', start: '2027-01-28', label: 'Announcement of Grand Finale teams',
+  { key: 'announce', start: '2027-01-28', label: 'Announcement of Grand Finale Teams',
     match: /announce\w* of|teams? announce|finalists?/i, matchOrder: 7 },
-  { key: 'finale', start: '2027-02-18', end: '2027-02-20', label: 'Grand Finale & winner announcement',
-    match: /grand finale|winner/i, matchOrder: 8, highlight: true },
+  // The admin panel holds the finale's last day (winner announcement, 20 Feb);
+  // the site shows the full three days ending on it.
+  { key: 'finale', start: '2027-02-18', end: '2027-02-20', label: 'Grand Finale and Winner Announcement',
+    match: /grand finale|winner/i, matchOrder: 8, highlight: true, endsOnAdminDate: true },
 ];
 
 export const fees = {
