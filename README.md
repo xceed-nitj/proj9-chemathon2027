@@ -14,7 +14,8 @@ npm run dev      # local dev server
 npm run build    # production build in dist/
 ```
 
-Pages: `/` (home), `/problems` (problem statements), `/location` and
+Pages: `/` (home), `/problems` (problem statements), `/sponsors`
+(sponsorship), `/location` and
 `/<template id>` (any AMS common template page). Every path must be served
 `index.html`: `public/_redirects` does it on Netlify, `public/.htaccess` on
 Apache and `vercel.json` on Vercel. Other servers need the same rule.

@@ -439,3 +439,9 @@ img { max-width: 100%; }
 .prose iframe { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 480px; border: 0; border-radius: 18px; margin: 8px 0; }
 .prose :is(p, h1, h2, h3):has(> br:only-child), .prose p:empty { display: none; }
 .prose > :last-child { margin-bottom: 0; }
+
+/* Sponsorship cards */
+.grid-tiers { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.tier { gap: 8px; padding: 24px; }
+.tier h4 { margin: 10px 0 0; font-size: 18px; }
+.tier-amount { font-size: clamp(24px, 2.2vw, 30px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
