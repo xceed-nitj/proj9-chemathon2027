@@ -25,7 +25,7 @@ export const pulse = {
 export const nav = [
   { label: 'About', href: '#about', sym: 'Ab', cat: 'n' },
   { label: 'Guidelines', href: '#guidelines', sym: 'Gl', cat: 'e' },
-  { label: 'Problems', href: '#problems', sym: 'Ps', cat: 't' },
+  { label: 'Problems', href: '/problems', sym: 'Ps', cat: 't' },
   { label: 'Prizes', href: '#prizes', sym: 'Pz', cat: 'h' },
   { label: 'Dates', href: '#dates', sym: 'Dt', cat: 'g' },
   { label: 'Fees', href: '#fees', sym: 'Rg', cat: 'a' },
@@ -217,7 +217,7 @@ export const fees = {
   ],
 };
 
-// Sponsorship tiers. Amounts are from the ChEMATHON 2026 brochure; confirm for 2027.
+// Sponsorship tiers (same amounts as ChEMATHON 2026, confirmed for 2027).
 export const sponsorship = {
   intro: 'Partner with IIChE-ChEMATHON 2027 and put your brand in front of chemical engineering students, researchers and faculty from across India.',
   tiers: [
@@ -314,6 +314,12 @@ export const faq = [
     a: '{finale} at Dr. B. R. Ambedkar NIT Jalandhar, Punjab.',
   },
 ];
+
+// AMS common template pages (admin panel → Common Template), by id.
+// location: the "How to reach" page shown at /location.
+export const templatePages = {
+  location: '6b1aaf58d01ae41e4b2426ac',
+};
 
 export const contact = {
   phones: ['+91-9572544094', '+91-9830752111'],

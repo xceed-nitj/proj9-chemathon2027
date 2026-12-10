@@ -14,8 +14,10 @@ npm run dev      # local dev server
 npm run build    # production build in dist/
 ```
 
-`public/_redirects` sends every path to `index.html`, so hosting on Netlify (or
-anything that honours `_redirects`) works with client-side routes.
+Pages: `/` (home), `/problems` (problem statements), `/location` and
+`/<template id>` (any AMS common template page). Every path must be served
+`index.html`: `public/_redirects` does it on Netlify, `public/.htaccess` on
+Apache and `vercel.json` on Vercel. Other servers need the same rule.
 
 ## Editing content
 
@@ -43,7 +45,8 @@ returns nothing or cannot be reached:
 | --- | --- | --- |
 | Navbar | `navitem/public/:confId` (used when `navbarMode` is `"dynamic"`) | header menu |
 | Event dates | `eventDates/conference/:confId` | every date on the page (see below) |
-| How to reach | `location/:confId` | `/location` page |
+| How to reach | `commontemplate/:id` (id in `templatePages.location` in `content.js`), else `location/:confId` | `/location` page |
+| Common template pages | `commontemplate/:id` | `/<template id>`, e.g. admin navbar items of type "template" |
 | Nearby attractions | `images/conference/:confId` | `/location` page (hidden when empty) |
 
 Everything else is static content from `src/content.js`.
