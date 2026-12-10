@@ -6,10 +6,20 @@ import getEnvironment from './getenvironment';
 export const CONF_ID = import.meta.env.VITE_CONF_ID || '6b0117a59570b0e3d8a5cd04';
 
 // GET {apiUrl}/conferencemodule/{path}, the same way the MAC2027 site calls AMS.
-export async function confGet(path) {
-  const apiUrl = await getEnvironment();
-  const res = await axios.get(`${apiUrl}/conferencemodule/${path}`, { withCredentials: true });
-  return res.data;
+// Requests are shared: several sections asking for the same path (the event
+// dates are used all over the page) make one call. A failed call is not kept.
+let apiUrlPromise;
+const cache = new Map();
+export function confGet(path) {
+  if (!cache.has(path)) {
+    apiUrlPromise ||= getEnvironment();
+    const req = apiUrlPromise
+      .then((apiUrl) => axios.get(`${apiUrl}/conferencemodule/${path}`, { withCredentials: true }))
+      .then((res) => res.data);
+    req.catch(() => cache.delete(path));
+    cache.set(path, req);
+  }
+  return cache.get(path);
 }
 
 // Admin-panel nav items → links (from MAC2027 src/components/Navbar/index.jsx).
