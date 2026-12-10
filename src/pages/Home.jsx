@@ -4,7 +4,7 @@ import Section from '../components/Section';
 import useDates, { useFinale } from '../hooks/useDates';
 import { formatRange } from '../api/eventDates';
 import {
-  site, organizers, steps, prizes, prizeNotes, guidelines, fees, sponsorship, committee, faq, contact,
+  site, organizers, steps, prizes, prizeNotes, guidelines, fees, committee, faq, contact,
 } from '../content';
 
 const fill = (text, finale) => text.replaceAll('{finale}', finale.long);
@@ -21,7 +21,6 @@ export default function Home() {
       <Prizes />
       <Dates />
       <Fees />
-      <Sponsors />
       <Committee />
       <Faq />
       <Contact />
@@ -222,30 +221,9 @@ function Fees() {
   );
 }
 
-function Sponsors() {
-  return (
-    <Section
-      id="sponsors" num="07" sym="Sp" cat="m" title="Sponsorship"
-      aside={<a className="btn btn-light" href={`mailto:${contact.email}?subject=Sponsorship%20-%20IIChE-ChEMATHON%202027`}>Become a sponsor</a>}
-    >
-      <p className="muted body">{sponsorship.intro}</p>
-      <div className="table-wrap">
-        <table className="tbl">
-          <thead><tr><th>Category</th><th>Amount</th></tr></thead>
-          <tbody>
-            {sponsorship.tiers.map((t) => (
-              <tr key={t.category}><td>{t.category}</td><td className="num">{t.amount}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </Section>
-  );
-}
-
 function Committee() {
   return (
-    <Section id="committee" num="08" sym="Oc" cat="l" title="Committee">
+    <Section id="committee" num="07" sym="Oc" cat="l" title="Committee">
       {committee.map((g) => (
         <div key={g.role} className="stack stack-sm">
           <h3 className="label">{g.role}</h3>
@@ -266,7 +244,7 @@ function Committee() {
 function Faq() {
   const finale = useFinale();
   return (
-    <Section id="faq" num="09" sym="Fq" cat="m" title="FAQ">
+    <Section id="faq" num="08" sym="Fq" cat="m" title="FAQ">
       <div className="faq">
         {faq.map((f) => (
           <details key={f.q}>
@@ -282,7 +260,7 @@ function Faq() {
 function Contact() {
   const finale = useFinale();
   return (
-    <Section id="contact" num="10" sym="Ct" cat="p" title="Venue and contact">
+    <Section id="contact" num="09" sym="Ct" cat="p" title="Venue and contact">
       <div className="grid grid-2">
         <div className="card">
           <p className="label">Venue</p>

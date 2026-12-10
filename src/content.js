@@ -25,11 +25,11 @@ export const pulse = {
 export const nav = [
   { label: 'About', href: '#about', sym: 'Ab', cat: 'n' },
   { label: 'Guidelines', href: '#guidelines', sym: 'Gl', cat: 'e' },
-  { label: 'Problems', href: '/problems', sym: 'Ps', cat: 't' },
+  { label: 'Problem Statements', href: '/problems', sym: 'Ps', cat: 't' },
   { label: 'Prizes', href: '#prizes', sym: 'Pz', cat: 'h' },
   { label: 'Dates', href: '#dates', sym: 'Dt', cat: 'g' },
-  { label: 'Fees', href: '#fees', sym: 'Rg', cat: 'a' },
-  { label: 'Sponsors', href: '#sponsors', sym: 'Sp', cat: 'm' },
+  { label: 'Registration Fee', href: '#fees', sym: 'Rg', cat: 'a' },
+  { label: 'Sponsors', href: '/sponsors', sym: 'Sp', cat: 'm' },
   { label: 'Committee', href: '#committee', sym: 'Oc', cat: 'l' },
   { label: 'Contact', href: '#contact', sym: 'Ct', cat: 'p' },
   { label: 'Location', href: '/location', sym: 'Lc', cat: 'a' },
@@ -217,19 +217,36 @@ export const fees = {
   ],
 };
 
-// Sponsorship tiers (same amounts as ChEMATHON 2026, confirmed for 2027).
+// Sponsorship (same amounts as ChEMATHON 2026, confirmed for 2027), shown as
+// cards on /sponsors. `sym` / `cat` style each card's element tile.
 export const sponsorship = {
   intro: 'Partner with IIChE-ChEMATHON 2027 and put your brand in front of chemical engineering students, researchers and faculty from across India.',
-  tiers: [
-    { category: 'Title Sponsor', amount: 'Rs. 3,50,000' },
-    { category: 'Platinum', amount: 'Rs. 2,30,000' },
-    { category: 'Gold', amount: 'Rs. 1,10,000' },
-    { category: 'Silver', amount: 'Rs. 80,000' },
-    { category: 'Lunch', amount: 'Rs. 1,00,000 / day' },
-    { category: 'Dinner', amount: 'Rs. 1,25,000 / day' },
-    { category: 'High Tea', amount: 'Rs. 50,000 / day' },
-    { category: 'Registration Kit', amount: 'Rs. 75,000' },
+  groups: [
+    {
+      title: 'Sponsorship packages',
+      tiers: [
+        { category: 'Title Sponsor', amount: 'Rs. 3,50,000', sym: 'Ts', cat: 'h', highlight: true },
+        { category: 'Platinum', amount: 'Rs. 2,30,000', sym: 'Pt', cat: 't' },
+        { category: 'Gold', amount: 'Rs. 1,10,000', sym: 'Au', cat: 't' },
+        { category: 'Silver', amount: 'Rs. 80,000', sym: 'Ag', cat: 't' },
+      ],
+    },
+    {
+      title: 'Hospitality & kits',
+      tiers: [
+        { category: 'Lunch', amount: 'Rs. 1,00,000', per: 'per day', sym: 'Lu', cat: 'g' },
+        { category: 'Dinner', amount: 'Rs. 1,25,000', per: 'per day', sym: 'Dn', cat: 'g' },
+        { category: 'High Tea', amount: 'Rs. 50,000', per: 'per day', sym: 'Ht', cat: 'g' },
+        { category: 'Registration Kit', amount: 'Rs. 75,000', sym: 'Rk', cat: 'e' },
+      ],
+    },
   ],
+  // Contact for sponsorship enquiries (bottom of /sponsors).
+  contact: {
+    note: 'To sponsor IIChE-ChEMATHON 2027 or to discuss a custom package, contact the organizing team.',
+    phones: ['+91-9572544094', '+91-9830752111'],
+    email: 'chemathon2027@gmail.com',
+  },
 };
 
 const P = (name, title) => ({ name, title });

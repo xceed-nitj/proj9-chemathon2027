@@ -99,6 +99,8 @@ function Header() {
         <span className="brand-tile">Ch</span>
         {site.name}
       </Link>
+      {/* Top line, next to the logo (a copy inside the phone menu is used on small screens). */}
+      <NavLink item={button} className="btn btn-dark btn-sm header-cta" />
       <button
         type="button"
         className="menu-toggle"
@@ -124,7 +126,7 @@ function Header() {
             <NavLink key={item.label} item={item} />
           ),
         )}
-        <NavLink item={button} className="btn btn-dark btn-sm" />
+        <NavLink item={button} className="btn btn-dark btn-sm nav-cta" />
       </nav>
     </header>
   );
