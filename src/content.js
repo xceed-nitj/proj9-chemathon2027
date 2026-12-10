@@ -217,7 +217,7 @@ export const fees = {
   ],
 };
 
-// Sponsorship tiers. Amounts are from the ChEMATHON 2026 brochure; confirm for 2027.
+// Sponsorship tiers (same amounts as ChEMATHON 2026, confirmed for 2027).
 export const sponsorship = {
   intro: 'Partner with IIChE-ChEMATHON 2027 and put your brand in front of chemical engineering students, researchers and faculty from across India.',
   tiers: [
