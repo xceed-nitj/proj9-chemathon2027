@@ -65,7 +65,7 @@ function Header() {
   // static menu from content.js.
   const { data } = useConfData((id) => `navitem/public/${id}`);
   let items = staticNav;
-  let button = { label: 'Submit idea', href: '#fees' };
+  let button = { label: 'Submit idea', href: site.submissionUrl, isExternal: true };
   const dyn = data?.navbarMode === 'dynamic' && Array.isArray(data.items) ? data.items : [];
   if (dyn.length) {
     items = dyn.filter((i) => !i.isButton).map(mapNavItem);

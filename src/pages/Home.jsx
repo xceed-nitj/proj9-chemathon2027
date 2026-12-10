@@ -2,11 +2,22 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Section, { ElementBadge } from '../components/Section';
 import { CATEGORY_COLORS } from '../components/elements';
-import useConfData from '../hooks/useConfData';
-import formatDate from '../api/formatDate';
+import useDates from '../hooks/useDates';
+import { formatRange } from '../api/eventDates';
 import {
-  site, organizers, steps, themes, prizes, dates, fees, committee, faq, contact,
+  site, organizers, steps, themes, prizes, prizeNotes, guidelines, fees, sponsorship, committee, faq, contact,
 } from '../content';
+
+// Grand Finale dates, from the admin panel when it has them.
+function useFinale() {
+  const { byKey } = useDates();
+  const f = byKey.finale;
+  return {
+    short: formatRange(f.start, f.end),
+    long: formatRange(f.start, f.end, { long: true }),
+  };
+}
+const fill = (text, finale) => text.replaceAll('{finale}', finale.long);
 
 export default function Home() {
   const { hash } = useLocation();
@@ -20,10 +31,12 @@ export default function Home() {
       <Hero />
       <About />
       <HowItWorks />
+      <Guidelines />
       <Problems />
       <Prizes />
       <Dates />
       <Fees />
+      <Sponsors />
       <Committee />
       <Faq />
       <Contact />
@@ -32,6 +45,7 @@ export default function Home() {
 }
 
 function Hero() {
+  const finale = useFinale();
   return (
     <section className="hero">
       <div className="hero-card">
@@ -56,11 +70,11 @@ function Hero() {
           {site.theme}. 24 problem statements across 8 themes.
         </p>
         <div className="btn-row">
-          <a className="btn btn-dark" href={site.submissionUrl}>Submit your idea — free</a>
+          <a className="btn btn-dark" href={site.submissionUrl} target="_blank" rel="noopener noreferrer">Submit your idea — free</a>
           <a className="btn btn-light" href="#problems">See problem statements</a>
         </div>
         <dl className="facts">
-          <div><dt>Grand finale</dt><dd>{site.finaleDates}</dd></div>
+          <div><dt>Grand finale</dt><dd>{finale.short}</dd></div>
           <div><dt>Where</dt><dd>{site.venueShort}</dd></div>
           <div><dt>Prizes</dt><dd>{site.prizePool}</dd></div>
         </dl>
@@ -70,6 +84,7 @@ function Hero() {
 }
 
 function About() {
+  const finale = useFinale();
   return (
     <Section id="about" num="01" sym="Ab" cat="n" title="About">
       <div className="split">
@@ -80,7 +95,7 @@ function About() {
             {site.name} is the third edition of the IIChE Hackathon. Teams submit ideas against 24 problem
             statements tied to India&apos;s national missions and the UN Sustainable Development Goals.
             Shortlisted teams build and present their solutions at the Grand Finale at {site.venue},
-            from 18 to 20 February 2027.
+            from {finale.long}.
           </p>
         </div>
         <div className="stack stack-sm">
@@ -104,14 +119,33 @@ function About() {
 }
 
 function HowItWorks() {
+  const { byKey } = useDates();
   return (
     <Section id="how" num="02" sym="Hw" cat="e" title="How it works">
       <ol className="grid grid-4 plain">
         {steps.map((s, i) => (
           <li key={s.title} className={`card ${s.highlight ? 'card-accent' : ''}`}>
-            <span className="mono small">STEP {i + 1} · {s.when.toUpperCase()}</span>
+            <span className="mono small">
+              STEP {i + 1} · {formatRange(byKey[s.from].start, byKey[s.to].end).toUpperCase()}
+            </span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+function Guidelines() {
+  const finale = useFinale();
+  return (
+    <Section id="guidelines" num="03" sym="Gl" cat="e" title="Guidelines">
+      <ol className="grid grid-2 plain">
+        {guidelines.map((g, i) => (
+          <li key={g} className="card guideline">
+            <span className="guideline-n mono">{String(i + 1).padStart(2, '0')}</span>
+            <p>{fill(g, finale)}</p>
           </li>
         ))}
       </ol>
@@ -122,7 +156,7 @@ function HowItWorks() {
 function Problems() {
   return (
     <Section
-      id="problems" num="03" sym="Ps" cat="t" title="Problem statements"
+      id="problems" num="04" sym="Ps" cat="t" title="Problem statements"
       aside={<span className="mono small muted">8 themes · 24 problems</span>}
     >
       <div className="grid grid-2">
@@ -150,7 +184,7 @@ function Problems() {
 
 function Prizes() {
   return (
-    <Section id="prizes" num="04" sym="Pz" cat="h" title="Prizes" aside={<strong className="aside-strong">{site.prizePool} in prizes</strong>}>
+    <Section id="prizes" num="05" sym="Pz" cat="h" title="Prizes" aside={<strong className="aside-strong">{site.prizePool} in prizes</strong>}>
       <div className="grid grid-3">
         {prizes.map((p) => (
           <div key={p.place} className={`card prize ${p.highlight ? 'card-accent' : ''}`}>
@@ -160,23 +194,25 @@ function Prizes() {
           </div>
         ))}
       </div>
+      <div className="card note">
+        <span aria-hidden="true" className="note-icon">★</span>
+        <p>{prizeNotes.special} <span className="muted">{prizeNotes.rules}</span></p>
+      </div>
     </Section>
   );
 }
 
-// Event dates come from AMS (eventDates) when configured; otherwise content.js.
+// Event dates come from AMS (eventDates) when the admin panel has them; otherwise content.js.
 function Dates() {
-  const { data } = useConfData((id) => `eventDates/conference/${id}`);
-  const list = Array.isArray(data) && data.length
-    ? data.map((d, i) => ({
-        label: d.title,
-        date: formatDate(d.extended ? d.newDate : d.date),
-        was: d.extended ? formatDate(d.date) : null,
-        highlight: i === data.length - 1,
-      }))
-    : dates;
+  const { list: raw } = useDates();
+  const list = raw.map((d, i) => ({
+    label: d.label,
+    date: formatRange(d.start, d.end),
+    was: d.was ? formatRange(d.was) : null,
+    highlight: d.key ? d.key === 'finale' : i === raw.length - 1,
+  }));
   return (
-    <Section id="dates" num="05" sym="Dt" cat="g" title="Important dates">
+    <Section id="dates" num="06" sym="Dt" cat="g" title="Important dates">
       <ol className="grid grid-dates plain">
         {list.map((d) => (
           <li key={d.label + d.date} className={`card ${d.highlight ? 'card-accent' : ''}`}>
@@ -186,6 +222,7 @@ function Dates() {
           </li>
         ))}
       </ol>
+      <p className="small muted">All dates and timings are subject to change. Please check your email regularly for updates.</p>
     </Section>
   );
 }
@@ -193,8 +230,8 @@ function Dates() {
 function Fees() {
   return (
     <Section
-      id="fees" num="06" sym="Rg" cat="a" title="Registration fees"
-      aside={<a className="btn btn-dark" href={site.submissionUrl}>Submit your idea</a>}
+      id="fees" num="07" sym="Rg" cat="a" title="Registration fees"
+      aside={<a className="btn btn-dark" href={site.submissionUrl} target="_blank" rel="noopener noreferrer">Submit your idea</a>}
     >
       <div className="split split-fees">
         <div className="stack stack-sm">
@@ -212,6 +249,12 @@ function Fees() {
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>
             <p>{fees.note}</p>
           </div>
+          <div className="card">
+            <p className="label">Important information</p>
+            <ul className="info-list">
+              {fees.info.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          </div>
         </div>
         <div className="card qr">
           <span className="mono small muted">SCAN &amp; PAY</span>
@@ -223,9 +266,30 @@ function Fees() {
   );
 }
 
+function Sponsors() {
+  return (
+    <Section
+      id="sponsors" num="08" sym="Sp" cat="m" title="Sponsorship"
+      aside={<a className="btn btn-light" href={`mailto:${contact.email}?subject=Sponsorship%20-%20IIChE-ChEMATHON%202027`}>Become a sponsor</a>}
+    >
+      <p className="muted body">{sponsorship.intro}</p>
+      <div className="table-wrap">
+        <table className="tbl">
+          <thead><tr><th>Category</th><th>Amount</th></tr></thead>
+          <tbody>
+            {sponsorship.tiers.map((t) => (
+              <tr key={t.category}><td>{t.category}</td><td className="num">{t.amount}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Section>
+  );
+}
+
 function Committee() {
   return (
-    <Section id="committee" num="07" sym="Oc" cat="l" title="Committee">
+    <Section id="committee" num="09" sym="Oc" cat="l" title="Committee">
       {committee.map((g) => (
         <div key={g.role} className="stack stack-sm">
           <h3 className="label">{g.role}</h3>
@@ -244,13 +308,14 @@ function Committee() {
 }
 
 function Faq() {
+  const finale = useFinale();
   return (
-    <Section id="faq" num="08" sym="Fq" cat="m" title="FAQ">
+    <Section id="faq" num="10" sym="Fq" cat="m" title="FAQ">
       <div className="faq">
         {faq.map((f) => (
           <details key={f.q}>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p>{fill(f.a, finale)}</p>
           </details>
         ))}
       </div>
@@ -259,13 +324,14 @@ function Faq() {
 }
 
 function Contact() {
+  const finale = useFinale();
   return (
-    <Section id="contact" num="09" sym="Ct" cat="p" title="Venue and contact">
+    <Section id="contact" num="11" sym="Ct" cat="p" title="Venue and contact">
       <div className="grid grid-2">
         <div className="card">
           <p className="label">Venue</p>
           <strong className="big">{site.venue}</strong>
-          <p className="muted">Grand Finale · 18 – 20 February 2027</p>
+          <p className="muted">Grand Finale · {finale.long}</p>
         </div>
         <div className="card card-dark">
           <p className="label">Contact us</p>

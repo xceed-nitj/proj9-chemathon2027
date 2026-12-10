@@ -19,14 +19,10 @@ anything that honours `_redirects`) works with client-side routes.
 
 ## Editing content
 
-All event details (theme, problem statements, prizes, dates, fees, committee,
-FAQ, contact) are in **`src/content.js`**. Change them there; the layout code
-does not need to be touched.
-
-Things still to fill in, marked `TODO` in `src/content.js`:
-
-- `site.submissionUrl` — the idea submission form link
-- the team size / eligibility FAQ answer
+All event details (theme, guidelines, problem statements, prizes, dates, fees,
+sponsorship, committee, FAQ, contact) are in **`src/content.js`**. Change them
+there; the layout code does not need to be touched. The idea submission form is
+`site.submissionUrl`.
 
 The pulse background is configured in `pulse` in the same file: accent colour,
 speed (`seconds`, larger is slower) and `tileColors` (`'periodic'` or `'accent'`).
@@ -46,8 +42,32 @@ returns nothing or cannot be reached:
 | Feature | Endpoint (`/conferencemodule/...`) | Where it shows |
 | --- | --- | --- |
 | Navbar | `navitem/public/:confId` (used when `navbarMode` is `"dynamic"`) | header menu |
-| Important dates | `eventDates/conference/:confId` | Important dates section |
+| Event dates | `eventDates/conference/:confId` | every date on the page (see below) |
 | How to reach | `location/:confId` | `/location` page |
 | Nearby attractions | `images/conference/:confId` | `/location` page (hidden when empty) |
 
 Everything else is static content from `src/content.js`.
+
+### Event dates
+
+Every date on the home page — hero, About, How it works, Guidelines, Important
+dates, FAQ and the venue card — comes from `src/api/eventDates.js`, so changing a
+date in the admin panel changes it everywhere. Each entry in `dates` in
+`src/content.js` has a `key` and a `match` pattern; an admin-panel event date
+whose title matches the pattern replaces that entry's date (an extended date
+shows the new date with the old one struck through). Titles like these match:
+
+| key | admin title, e.g. |
+| --- | --- |
+| `ideaOpen` | Launch of problem statements and idea submission |
+| `ideaClose` | Idea submission deadline |
+| `screening` | Screening of ideas |
+| `prelim` | Preliminary result publication |
+| `comms` | Communication with finalist teams |
+| `registration` | Grand Finale team registration |
+| `announce` | Announcement of Grand Finale teams |
+| `finale` | Grand Finale & winner announcement |
+
+An admin event date has a single day; ranged entries (screening, Grand Finale)
+keep the length they have in `content.js`. When the admin panel has any event
+dates, the Important dates section lists the admin entries in admin order.
