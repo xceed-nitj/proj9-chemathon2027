@@ -1,30 +1,16 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import Section, { ElementBadge } from '../components/Section';
-import { CATEGORY_COLORS } from '../components/elements';
-import useDates from '../hooks/useDates';
+import { Link } from 'react-router-dom';
+import useScrollToHash from '../hooks/useScrollToHash';
+import Section from '../components/Section';
+import useDates, { useFinale } from '../hooks/useDates';
 import { formatRange } from '../api/eventDates';
 import {
-  site, organizers, steps, themes, prizes, prizeNotes, guidelines, fees, sponsorship, committee, faq, contact,
+  site, organizers, steps, prizes, prizeNotes, guidelines, fees, sponsorship, committee, faq, contact,
 } from '../content';
 
-// Grand Finale dates, from the admin panel when it has them.
-function useFinale() {
-  const { byKey } = useDates();
-  const f = byKey.finale;
-  return {
-    short: formatRange(f.start, f.end),
-    long: formatRange(f.start, f.end, { long: true }),
-  };
-}
 const fill = (text, finale) => text.replaceAll('{finale}', finale.long);
 
 export default function Home() {
-  const { hash } = useLocation();
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }, [hash]);
+  useScrollToHash();
 
   return (
     <main>
@@ -32,7 +18,6 @@ export default function Home() {
       <About />
       <HowItWorks />
       <Guidelines />
-      <Problems />
       <Prizes />
       <Dates />
       <Fees />
@@ -71,7 +56,7 @@ function Hero() {
         </p>
         <div className="btn-row">
           <a className="btn btn-dark" href={site.submissionUrl} target="_blank" rel="noopener noreferrer">Submit your idea — free</a>
-          <a className="btn btn-light" href="#problems">See problem statements</a>
+          <Link className="btn btn-light" to="/problems">See problem statements</Link>
         </div>
         <dl className="facts">
           <div><dt>Grand finale</dt><dd>{finale.short}</dd></div>
@@ -153,38 +138,9 @@ function Guidelines() {
   );
 }
 
-function Problems() {
-  return (
-    <Section
-      id="problems" num="04" sym="Ps" cat="t" title="Problem statements"
-      aside={<span className="mono small muted">8 themes · 24 problems</span>}
-    >
-      <div className="grid grid-2">
-        {themes.map((t, i) => (
-          <article key={t.title} className="card theme">
-            <div className="theme-head">
-              <ElementBadge num={String(i + 1).padStart(2, '0')} sym={t.sym} color={CATEGORY_COLORS[t.cat]} size={64} />
-              <div>
-                <h3>{t.title}</h3>
-                <p className="mono small muted">{t.sdg}</p>
-              </div>
-            </div>
-            <span className="chip">{t.missions}</span>
-            <ol className="plain problems">
-              {t.problems.map((p, j) => (
-                <li key={p}><span className="mono small muted">{i + 1}.{j + 1}</span><span>{p}</span></li>
-              ))}
-            </ol>
-          </article>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
 function Prizes() {
   return (
-    <Section id="prizes" num="05" sym="Pz" cat="h" title="Prizes" aside={<strong className="aside-strong">{site.prizePool} in prizes</strong>}>
+    <Section id="prizes" num="04" sym="Pz" cat="h" title="Prizes" aside={<strong className="aside-strong">{site.prizePool} in prizes</strong>}>
       <div className="grid grid-3">
         {prizes.map((p) => (
           <div key={p.place} className={`card prize ${p.highlight ? 'card-accent' : ''}`}>
@@ -212,7 +168,7 @@ function Dates() {
     highlight: d.key ? d.key === 'finale' : i === raw.length - 1,
   }));
   return (
-    <Section id="dates" num="06" sym="Dt" cat="g" title="Important dates">
+    <Section id="dates" num="05" sym="Dt" cat="g" title="Important dates">
       <ol className="grid grid-dates plain">
         {list.map((d) => (
           <li key={d.label + d.date} className={`card ${d.highlight ? 'card-accent' : ''}`}>
@@ -230,7 +186,7 @@ function Dates() {
 function Fees() {
   return (
     <Section
-      id="fees" num="07" sym="Rg" cat="a" title="Registration fees"
+      id="fees" num="06" sym="Rg" cat="a" title="Registration fees"
       aside={<a className="btn btn-dark" href={site.submissionUrl} target="_blank" rel="noopener noreferrer">Submit your idea</a>}
     >
       <div className="split split-fees">
@@ -269,7 +225,7 @@ function Fees() {
 function Sponsors() {
   return (
     <Section
-      id="sponsors" num="08" sym="Sp" cat="m" title="Sponsorship"
+      id="sponsors" num="07" sym="Sp" cat="m" title="Sponsorship"
       aside={<a className="btn btn-light" href={`mailto:${contact.email}?subject=Sponsorship%20-%20IIChE-ChEMATHON%202027`}>Become a sponsor</a>}
     >
       <p className="muted body">{sponsorship.intro}</p>
@@ -289,7 +245,7 @@ function Sponsors() {
 
 function Committee() {
   return (
-    <Section id="committee" num="09" sym="Oc" cat="l" title="Committee">
+    <Section id="committee" num="08" sym="Oc" cat="l" title="Committee">
       {committee.map((g) => (
         <div key={g.role} className="stack stack-sm">
           <h3 className="label">{g.role}</h3>
@@ -310,7 +266,7 @@ function Committee() {
 function Faq() {
   const finale = useFinale();
   return (
-    <Section id="faq" num="10" sym="Fq" cat="m" title="FAQ">
+    <Section id="faq" num="09" sym="Fq" cat="m" title="FAQ">
       <div className="faq">
         {faq.map((f) => (
           <details key={f.q}>
@@ -326,7 +282,7 @@ function Faq() {
 function Contact() {
   const finale = useFinale();
   return (
-    <Section id="contact" num="11" sym="Ct" cat="p" title="Venue and contact">
+    <Section id="contact" num="10" sym="Ct" cat="p" title="Venue and contact">
       <div className="grid grid-2">
         <div className="card">
           <p className="label">Venue</p>
