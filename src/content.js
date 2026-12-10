@@ -25,10 +25,10 @@ export const pulse = {
 export const nav = [
   { label: 'About', href: '#about', sym: 'Ab', cat: 'n' },
   { label: 'Guidelines', href: '#guidelines', sym: 'Gl', cat: 'e' },
-  { label: 'Problems', href: '/problems', sym: 'Ps', cat: 't' },
+  { label: 'Problem Statements', href: '/problems', sym: 'Ps', cat: 't' },
   { label: 'Prizes', href: '#prizes', sym: 'Pz', cat: 'h' },
   { label: 'Dates', href: '#dates', sym: 'Dt', cat: 'g' },
-  { label: 'Fees', href: '#fees', sym: 'Rg', cat: 'a' },
+  { label: 'Registration Fee', href: '#fees', sym: 'Rg', cat: 'a' },
   { label: 'Sponsors', href: '/sponsors', sym: 'Sp', cat: 'm' },
   { label: 'Committee', href: '#committee', sym: 'Oc', cat: 'l' },
   { label: 'Contact', href: '#contact', sym: 'Ct', cat: 'p' },
