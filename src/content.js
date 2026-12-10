@@ -214,8 +214,6 @@ export const fees = {
     'No spot registration.',
     'The registration fee covers accommodation and food only.',
     'Organizers do not reimburse travel or hardware expenses.',
-    'Local conveyance from the nearest airport or railway station may be provided for out-of-state teams.',
-    'Team mentors may be accommodated along with their teams.',
   ],
 };
 
@@ -309,7 +307,7 @@ export const faq = [
   },
   {
     q: 'Are travel or hardware costs reimbursed?',
-    a: 'No. The organizers do not reimburse travel or hardware expenses. Local conveyance from the nearest airport or railway station may be provided for out-of-state teams.',
+    a: 'No. The organizers do not reimburse travel or hardware expenses.',
   },
   {
     q: 'When and where is the Grand Finale?',
