@@ -56,7 +56,7 @@ function Hero() {
           {site.theme}. 24 problem statements across 8 themes.
         </p>
         <div className="btn-row">
-          <a className="btn btn-dark" href={site.submissionUrl}>Submit your idea — free</a>
+          <a className="btn btn-dark" href={site.submissionUrl} target="_blank" rel="noopener noreferrer">Submit your idea — free</a>
           <a className="btn btn-light" href="#problems">See problem statements</a>
         </div>
         <dl className="facts">
@@ -194,7 +194,7 @@ function Fees() {
   return (
     <Section
       id="fees" num="06" sym="Rg" cat="a" title="Registration fees"
-      aside={<a className="btn btn-dark" href={site.submissionUrl}>Submit your idea</a>}
+      aside={<a className="btn btn-dark" href={site.submissionUrl} target="_blank" rel="noopener noreferrer">Submit your idea</a>}
     >
       <div className="split split-fees">
         <div className="stack stack-sm">

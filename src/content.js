@@ -11,8 +11,8 @@ export const site = {
   venueShort: 'NIT Jalandhar, Punjab',
   venue: 'Dr. B. R. Ambedkar NIT Jalandhar, Punjab',
   prizePool: 'Up to Rs. 2,00,000',
-  // TODO: replace with the real idea submission form link.
-  submissionUrl: '#',
+  // Idea submission form (Google Form).
+  submissionUrl: 'https://forms.gle/x3UgEgCJUuW7Y86r6',
 };
 
 // Look and feel of the animated periodic-table background.
