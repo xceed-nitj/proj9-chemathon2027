@@ -7,11 +7,9 @@ export const site = {
   headline: ['React. Build.', 'Ship it.'],
   theme:
     'Engineers powering Atmanirbhar and Viksit Bharat through clean energy, biofuels, AI & IoT and circular economy',
-  finaleDates: '18–20 Feb 2027',
   venueShort: 'NIT Jalandhar, Punjab',
   venue: 'Dr. B. R. Ambedkar NIT Jalandhar, Punjab',
   prizePool: 'Up to Rs. 2,00,000',
-  // Idea submission form (Google Form).
   submissionUrl: 'https://forms.gle/x3UgEgCJUuW7Y86r6',
 };
 
@@ -26,10 +24,12 @@ export const pulse = {
 // (same badges as the section headings).
 export const nav = [
   { label: 'About', href: '#about', sym: 'Ab', cat: 'n' },
-  { label: 'Problems', href: '#problems', sym: 'Ps', cat: 't' },
+  { label: 'Guidelines', href: '#guidelines', sym: 'Gl', cat: 'e' },
+  { label: 'Problem Statements', href: '/problems', sym: 'Ps', cat: 't' },
   { label: 'Prizes', href: '#prizes', sym: 'Pz', cat: 'h' },
   { label: 'Dates', href: '#dates', sym: 'Dt', cat: 'g' },
-  { label: 'Fees', href: '#fees', sym: 'Rg', cat: 'a' },
+  { label: 'Registration Fee', href: '#fees', sym: 'Rg', cat: 'a' },
+  { label: 'Sponsors', href: '/sponsors', sym: 'Sp', cat: 'm' },
   { label: 'Committee', href: '#committee', sym: 'Oc', cat: 'l' },
   { label: 'Contact', href: '#contact', sym: 'Ct', cat: 'p' },
   { label: 'Location', href: '/location', sym: 'Lc', cat: 'a' },
@@ -47,26 +47,28 @@ export const organizers = {
   ],
 };
 
+// `from` / `to` name keys in `dates` below: the date shown on each step runs
+// from the start of `from` to the end of `to`, so it follows the admin panel.
 export const steps = [
   {
-    when: '10 Oct – 25 Dec 2026',
+    from: 'ideaOpen', to: 'ideaClose',
     title: 'Submit your idea',
-    text: 'Pick a problem statement and submit your idea. Idea submission is free.',
+    text: 'Pick a problem statement and submit your idea as a PDF in the prescribed template through the Google Form. Idea submission is free.',
   },
   {
-    when: '5 – 15 Jan 2027',
+    from: 'screening', to: 'prelim',
     title: 'Screening',
-    text: 'Ideas are screened from 5 to 10 January. Preliminary results are published on 15 January.',
+    text: 'Ideas are screened online and the preliminary results are published on this website. Shortlisted teams are informed by email.',
   },
   {
-    when: '16 – 28 Jan 2027',
+    from: 'comms', to: 'announce',
     title: 'Register for the finale',
-    text: 'Finalist teams are contacted, register for the Grand Finale from 22 to 25 January, and the final list is announced on 28 January.',
+    text: 'Shortlisted teams register for the Grand Finale through the Google Form and pay the participation fee; then the final list is announced.',
   },
   {
-    when: '18 – 20 Feb 2027',
+    from: 'finale', to: 'finale',
     title: 'Grand Finale',
-    text: 'Build and present at NIT Jalandhar. Winners are announced at the close of the finale.',
+    text: 'Build and present your hardware prototype at NIT Jalandhar. Winners are announced at the close of the finale.',
     highlight: true,
   },
 ];
@@ -161,16 +163,44 @@ export const prizes = [
   { place: '3rd place', amount: 'Rs. 30,000' },
 ];
 
+export const prizeNotes = {
+  special: 'Plus surprise special prizes for selected teams. Details will be revealed during the Grand Finale.',
+  rules: 'Prize money is subject to institute and organizing committee rules.',
+};
+
+// Participation guidelines (from the ChEMATHON 2026 website, adapted to 2027).
+// `{finale}` is replaced with the Grand Finale dates from the admin panel.
+export const guidelines = [
+  'Teams are invited for online submission with 3–4 student members, preferably including at least one female participant. Each team may have one mentor, making the total team size 4–5 members.',
+  'Teams submit their idea in the prescribed template in PDF format through the Google Form on or before the last date. The preliminary round is judged on the idea submitted.',
+  'Results of the preliminary round are published on this website and shortlisted teams are informed by email. Selected teams register for the 36-hour Grand Finale through the Google Form; a team’s participation is confirmed only after the participation fee is paid.',
+  'The Grand Finale takes place at Dr. B. R. Ambedkar NIT Jalandhar from {finale}. Three teams are selected as winners and awarded prizes of up to Rs. 1 lakh, Rs. 50,000 and Rs. 30,000.',
+];
+
+
+// Important dates. These are the fallback: when the AMS admin panel has event
+// dates for the conference, an entry whose title matches `match` replaces the
+// date here (see src/api/eventDates.js). `start` / `end` are YYYY-MM-DD.
+// `matchOrder`: lower is matched first, so the more specific patterns win.
 export const dates = [
-  { date: '10 Oct 2026', label: 'Problem statements & idea submission open' },
-  { date: '25 Dec 2026', label: 'Idea submission deadline' },
-  { date: '5 – 10 Jan 2027', label: 'Screening of ideas' },
-  { date: '15 Jan 2027', label: 'Preliminary result publication' },
-  // The deck says "16th - 20th Jan 2026"; 2027 assumed (typo). Confirm with organisers.
-  { date: '16 – 20 Jan 2027', label: 'Communication with finalist teams' },
-  { date: '22 – 25 Jan 2027', label: 'Grand Finale team registration' },
-  { date: '28 Jan 2027', label: 'Announcement of Grand Finale teams' },
-  { date: '18 – 20 Feb 2027', label: 'Grand Finale & winner announcement', highlight: true },
+  { key: 'ideaOpen', start: '2026-12-10', label: 'Launch of Problem Statement and Idea Submission',
+    match: /(launch|open|start)|problem statement/i, matchOrder: 6 },
+  { key: 'ideaClose', start: '2026-12-31', label: 'Closing of Idea Submission',
+    match: /(idea|submission).*(deadline|clos|last|end)|(deadline|clos|last date).*(idea|submission)/i, matchOrder: 1 },
+  { key: 'screening', start: '2027-01-10', label: 'Screening of Ideas',
+    match: /screening/i, matchOrder: 2 },
+  { key: 'prelim', start: '2027-01-10', label: 'Prelim Result Publication',
+    match: /prelim/i, matchOrder: 3 },
+  { key: 'comms', start: '2027-01-15', label: 'Communication of Result with Finalist Teams',
+    match: /communicat/i, matchOrder: 4 },
+  { key: 'registration', start: '2027-01-20', label: 'Registration of Grand Finale Teams',
+    match: /registration/i, matchOrder: 5 },
+  { key: 'announce', start: '2027-01-28', label: 'Announcement of Grand Finale Teams',
+    match: /announce\w* of|teams? announce|finalists?/i, matchOrder: 7 },
+  // The admin panel holds the finale's last day (winner announcement, 20 Feb);
+  // the site shows the full three days ending on it.
+  { key: 'finale', start: '2027-02-18', end: '2027-02-20', label: 'Grand Finale and Winner Announcement',
+    match: /grand finale|winner/i, matchOrder: 8, highlight: true, endsOnAdminDate: true },
 ];
 
 export const fees = {
@@ -180,6 +210,43 @@ export const fees = {
   ],
   note: 'Fees apply per candidate. Idea submission is free; the fee applies only to the Grand Finale.',
   qr: '/pay-qr.png',
+  info: [
+    'No spot registration.',
+    'The registration fee covers accommodation and food only.',
+    'Organizers do not reimburse travel or hardware expenses.',
+  ],
+};
+
+// Sponsorship (same amounts as ChEMATHON 2026, confirmed for 2027), shown as
+// cards on /sponsors. `sym` / `cat` style each card's element tile.
+export const sponsorship = {
+  intro: 'Partner with IIChE-ChEMATHON 2027 and put your brand in front of chemical engineering students, researchers and faculty from across India.',
+  groups: [
+    {
+      title: 'Sponsorship packages',
+      tiers: [
+        { category: 'Title Sponsor', amount: 'Rs. 3,50,000', sym: 'Ts', cat: 'h', highlight: true },
+        { category: 'Platinum', amount: 'Rs. 2,30,000', sym: 'Pt', cat: 't' },
+        { category: 'Gold', amount: 'Rs. 1,10,000', sym: 'Au', cat: 't' },
+        { category: 'Silver', amount: 'Rs. 80,000', sym: 'Ag', cat: 't' },
+      ],
+    },
+    {
+      title: 'Hospitality & kits',
+      tiers: [
+        { category: 'Lunch', amount: 'Rs. 1,00,000', per: 'per day', sym: 'Lu', cat: 'g' },
+        { category: 'Dinner', amount: 'Rs. 1,25,000', per: 'per day', sym: 'Dn', cat: 'g' },
+        { category: 'High Tea', amount: 'Rs. 50,000', per: 'per day', sym: 'Ht', cat: 'g' },
+        { category: 'Registration Kit', amount: 'Rs. 75,000', sym: 'Rk', cat: 'e' },
+      ],
+    },
+  ],
+  // Contact for sponsorship enquiries (bottom of /sponsors).
+  contact: {
+    note: 'To sponsor IIChE-ChEMATHON 2027 or to discuss a custom package, contact the organizing team.',
+    phones: ['+91-9572544094', '+91-9830752111'],
+    email: 'chemathon2027@gmail.com',
+  },
 };
 
 const P = (name, title) => ({ name, title });
@@ -221,22 +288,55 @@ export const committee = [
   },
 ];
 
+// `{finale}` in an answer is replaced with the Grand Finale dates from the admin panel.
 export const faq = [
+  {
+    q: 'Who is eligible, and how many members can a team have?',
+    a: 'Teams have 3–4 student members (UG, PG or research scholars), preferably including at least one female participant, plus up to one mentor: 4–5 members in all.',
+  },
+  {
+    q: 'Who can be a mentor?',
+    a: 'Mentors must be faculty members or industry professionals with relevant experience.',
+  },
   {
     q: 'Is there a fee to submit an idea?',
     a: 'No. Idea submission is free. The registration fee applies only to teams selected for the Grand Finale.',
   },
   {
     q: 'Is the fee per team or per person?',
-    a: 'Per candidate. Students (UG / PG) pay Rs. 1000 as IIChE members or Rs. 1500 otherwise; research scholars pay Rs. 1500 or Rs. 2000.',
+    a: 'Per candidate. Students (UG / PG) pay Rs. 1000 as IIChE members or Rs. 1500 otherwise; research scholars pay Rs. 1500 or Rs. 2000. The fee covers accommodation and food.',
+  },
+  {
+    q: 'Is the preliminary round online?',
+    a: 'Yes. The preliminary round is held online and judged on the idea PDF your team submits through the Google Form.',
+  },
+  {
+    q: 'What happens if my idea is shortlisted?',
+    a: 'You are informed by email and register for the Grand Finale. At the finale you build your prototype and present your solution and demo to the judges in 5–10 minutes.',
+  },
+  {
+    q: 'Can I register on the spot?',
+    a: 'No. There is no on-spot registration; all participants must register online before the deadline.',
+  },
+  {
+    q: 'Can I change my team members after registration?',
+    a: 'No. Once team registration closes, team members cannot be changed.',
+  },
+  {
+    q: 'Are travel or hardware costs reimbursed?',
+    a: 'No. The organizers do not reimburse travel or hardware expenses.',
   },
   {
     q: 'When and where is the Grand Finale?',
-    a: '18 to 20 February 2027 at Dr. B. R. Ambedkar NIT Jalandhar, Punjab.',
+    a: '{finale} at Dr. B. R. Ambedkar NIT Jalandhar, Punjab.',
   },
-  // TODO: fill in team size and eligibility.
-  { q: 'How many members can a team have?', a: '[TEAM SIZE AND ELIGIBILITY]' },
 ];
+
+// AMS common template pages (admin panel → Common Template), by id.
+// location: the "How to reach" page shown at /location.
+export const templatePages = {
+  location: '6b1aaf58d01ae41e4b2426ac',
+};
 
 export const contact = {
   phones: ['+91-9572544094', '+91-9830752111'],

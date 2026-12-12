@@ -5,8 +5,8 @@ import { CONF_ID, confGet } from '../api/conference';
 // With no CONF_ID configured, or on any error, data stays null so callers
 // fall back to the static content in src/content.js.
 export default function useConfData(pathFor) {
-  const [state, setState] = useState({ data: null, loading: Boolean(CONF_ID) });
   const path = CONF_ID ? pathFor(CONF_ID) : null;
+  const [state, setState] = useState({ data: null, loading: Boolean(path) });
 
   useEffect(() => {
     if (!path) return undefined;
